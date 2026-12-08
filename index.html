@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17wycc网站 | 一站式品牌数字服务平台_内容·工具·社区</title>
+<meta name="description" content="17wycc网站是面向数字内容创作者与品牌方的综合服务平台，提供内容发布、数据看板、社区协作与工具集，帮助团队高效构建线上品牌阵地。">
+<meta name="keywords" content="17wycc网站,数字内容平台,品牌官网,内容发布,协作工具,数据看板">
+<link rel="canonical" href="https://www.17wycc.com/">
+<style>
+  :root{
+    --brand-1:#1f5fbf;
+    --brand-2:#0f3b7a;
+    --brand-3:#3f8cf2;
+    --accent:#f2a33c;
+    --ink:#12263f;
+    --ink-soft:#4a5c74;
+    --line:#dde5f0;
+    --bg:#f5f8fd;
+    --card:#ffffff;
+    --ok:#1f9d6b;
+    --radius:14px;
+    --shadow:0 8px 26px rgba(18,38,63,.08);
+    --max:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--brand-1);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 clamp(16px,4vw,32px);}
+  h1,h2,h3{line-height:1.3;margin:0 0 .6em;font-weight:700;letter-spacing:.2px;}
+  h1{font-size:clamp(1.7rem,4vw,2.8rem);}
+  h2{font-size:clamp(1.35rem,2.6vw,1.95rem);}
+  h3{font-size:clamp(1.05rem,1.6vw,1.22rem);}
+  p{margin:0 0 1em;color:var(--ink-soft);}
+  section{padding:clamp(44px,6vw,80px) 0;}
+  .sec-head{max-width:760px;margin-bottom:clamp(24px,3vw,40px);}
+  .eyebrow{
+    display:inline-block;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;
+    color:var(--brand-1);background:#e8f0fd;border-radius:999px;padding:4px 14px;margin-bottom:14px;font-weight:600;
+  }
+  .skip{position:absolute;left:-9999px;top:0;background:var(--brand-2);color:#fff;padding:10px 16px;z-index:99;border-radius:0 0 8px 0;}
+  .skip:focus{left:0;}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+
+  /* header */
+  header.site{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;gap:18px;min-height:64px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.12rem;color:var(--brand-2);}
+  .logo .mark{
+    width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:.82rem;
+    background:linear-gradient(135deg,var(--brand-1),var(--brand-3));font-weight:800;letter-spacing:.5px;
+  }
+  nav.main{margin-left:auto;}
+  nav.main ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap;}
+  nav.main a{
+    display:block;padding:8px 12px;border-radius:8px;color:var(--ink-soft);font-size:.94rem;font-weight:500;
+  }
+  nav.main a:hover,nav.main a:focus{background:#eaf1fc;color:var(--brand-2);text-decoration:none;}
+  .cta{
+    background:var(--brand-1);color:#fff;border:none;border-radius:9px;padding:10px 18px;font-size:.92rem;
+    font-weight:600;cursor:pointer;transition:background .2s,transform .15s;
+  }
+  .cta:hover{background:var(--brand-2);transform:translateY(-1px);}
+  .burger{
+    display:none;margin-left:auto;background:#eaf1fc;border:1px solid var(--line);border-radius:9px;
+    width:42px;height:40px;cursor:pointer;align-items:center;justify-content:center;
+  }
+  .burger span{display:block;width:19px;height:2px;background:var(--brand-2);position:relative;}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:19px;height:2px;background:var(--brand-2);}
+  .burger span::before{top:-6px;}
+  .burger span::after{top:6px;}
+
+  /* hero */
+  .hero{
+    background:
+      radial-gradient(1000px 420px at 88% -12%,rgba(63,140,242,.22),transparent 62%),
+      linear-gradient(160deg,#f2f7ff 0%,#eaf1fc 55%,#f6f9ff 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,52px);align-items:center;}
+  .hero h1{margin-bottom:.4em;}
+  .hero h1 em{font-style:normal;color:var(--brand-1);}
+  .lede{font-size:clamp(1rem,1.4vw,1.12rem);max-width:56ch;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;}
+  .ghost{
+    display:inline-block;padding:10px 18px;border-radius:9px;border:1.5px solid var(--brand-1);
+    color:var(--brand-1);font-weight:600;font-size:.94rem;background:transparent;cursor:pointer;transition:.2s;
+  }
+  .ghost:hover{background:var(--brand-1);color:#fff;text-decoration:none;}
+  .hero-card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+    padding:clamp(18px,2.4vw,26px);
+  }
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;}
+  .stat{background:#f2f7ff;border-radius:12px;padding:12px;text-align:center;}
+  .stat b{display:block;font-size:1.3rem;color:var(--brand-2);}
+  .stat small{color:var(--ink-soft);font-size:.78rem;}
+  .hero-figure{border-radius:14px;overflow:hidden;border:1px solid var(--line);}
+  .kpi-list{list-style:none;margin:16px 0 0;padding:0;font-size:.9rem;}
+  .kpi-list li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line);color:var(--ink-soft);}
+  .kpi-list li:last-child{border-bottom:none;}
+  .kpi-list b{color:var(--brand-2);}
+
+  /* marquee strip */
+  .strip{background:var(--brand-2);color:#dbe8ff;padding:14px 0;font-size:.9rem;}
+  .strip .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;text-align:center;}
+  .strip span{opacity:.92;}
+
+  /* cards / grid */
+  .grid{display:grid;gap:clamp(16px,2.2vw,24px);}
+  .g3{grid-template-columns:repeat(3,1fr);}
+  .g2{grid-template-columns:repeat(2,1fr);}
+  .g4{grid-template-columns:repeat(4,1fr);}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.2vw,26px);
+    transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c6dbf7;}
+  .card h3{margin-top:0;color:var(--brand-2);}
+  .card p:last-child{margin-bottom:0;}
+  .ico{
+    width:42px;height:42px;border-radius:11px;display:grid;place-items:center;margin-bottom:14px;
+    background:#e8f0fd;color:var(--brand-1);font-weight:800;font-size:1rem;
+  }
+  .tag{
+    display:inline-block;font-size:.76rem;padding:2px 10px;border-radius:999px;background:#e8f0fd;
+    color:var(--brand-1);margin:0 6px 8px 0;font-weight:600;
+  }
+  .tag.accent{background:#fdf0dc;color:#9a5b0c;}
+
+  /* filter chips */
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;
+    padding:7px 16px;font-size:.88rem;cursor:pointer;transition:.2s;font-weight:500;
+  }
+  .chip:hover{border-color:var(--brand-3);color:var(--brand-2);}
+  .chip[aria-pressed="true"]{background:var(--brand-1);border-color:var(--brand-1);color:#fff;}
+  .searchbar{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;}
+  .searchbar input{
+    flex:1 1 240px;min-width:0;padding:11px 15px;border:1px solid var(--line);border-radius:10px;
+    font-size:.94rem;background:#fff;color:var(--ink);
+  }
+  .searchbar input:focus{border-color:var(--brand-3);outline:none;box-shadow:0 0 0 3px rgba(63,140,242,.18);}
+  .empty{display:none;padding:22px;text-align:center;color:var(--ink-soft);background:#fff;border:1px dashed var(--line);border-radius:12px;}
+  .empty.show{display:block;}
+
+  /* feature image section */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,48px);align-items:center;}
+  .split figure{margin:0;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);}
+  ul.check{list-style:none;padding:0;margin:0;}
+  ul.check li{position:relative;padding-left:28px;margin-bottom:12px;color:var(--ink-soft);}
+  ul.check li::before{
+    content:"✓";position:absolute;left:0;top:0;color:var(--ok);font-weight:800;
+  }
+
+  /* numbers */
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,22px);}
+  .metric{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center;}
+  .metric b{display:block;font-size:clamp(1.4rem,2.6vw,1.9rem);color:var(--brand-1);}
+  .metric small{color:var(--ink-soft);}
+
+  /* stories */
+  .story{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,3vw,40px);align-items:start;}
+  .timeline{list-style:none;margin:0;padding:0;}
+  .timeline li{position:relative;padding:0 0 22px 26px;border-left:2px solid #cfe0f9;}
+  .timeline li:last-child{padding-bottom:0;}
+  .timeline li::before{
+    content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;
+    background:var(--brand-1);box-shadow:0 0 0 4px #e3eefc;
+  }
+  .timeline b{color:var(--brand-2);display:block;}
+  .quote{
+    background:linear-gradient(160deg,#eef5ff,#f8fbff);border:1px solid var(--line);border-radius:18px;
+    padding:clamp(20px,3vw,30px);
+  }
+  .quote blockquote{margin:0 0 14px;font-size:1.02rem;color:var(--ink);}
+  .quote cite{font-style:normal;color:var(--ink-soft);font-size:.88rem;}
+
+  /* article list */
+  .post{
+    display:grid;grid-template-columns:112px 1fr;gap:16px;background:#fff;border:1px solid var(--line);
+    border-radius:12px;padding:14px;transition:.2s;align-items:center;
+  }
+  .post:hover{border-color:#c6dbf7;box-shadow:var(--shadow);}
+  .post img{border-radius:9px;aspect-ratio:4/3;object-fit:cover;width:100%;}
+  .post h3{font-size:1.02rem;margin-bottom:6px;}
+  .post p{font-size:.88rem;margin-bottom:8px;}
+  .post .meta{font-size:.78rem;color:#7b8aa1;}
+  .post-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;}
+  .mini{background:none;border:1px solid var(--line);border-radius:8px;padding:4px 12px;font-size:.8rem;cursor:pointer;color:var(--ink-soft);transition:.2s;display:inline-flex;align-items:center;gap:6px;font-family:inherit;}
+  .mini:hover{border-color:var(--brand-3);color:var(--brand-2);}
+  .mini.on{background:#e8f0fd;border-color:var(--brand-3);color:var(--brand-2);font-weight:600;}
+
+  /* FAQ */
+  .faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:12px;overflow:hidden;}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;padding:16px 18px;font-size:.98rem;font-weight:600;
+    color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:14px;align-items:center;font-family:inherit;
+  }
+  .faq-q:hover{background:#f4f8ff;}
+  .faq-q .sign{color:var(--brand-1);font-size:1.2rem;transition:transform .25s;flex:none;}
+  .faq-q[aria-expanded="true"] .sign{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 18px;}
+  .faq-a p{padding-top:0;margin-top:0;font-size:.92rem;}
+  .faq-a.open{padding-bottom:16px;}
+
+  /* footer */
+  footer.site{background:#0f2540;color:#c3d3e8;padding:clamp(36px,5vw,58px) 0 26px;font-size:.9rem;}
+  footer.site a{color:#a9c7ee;}
+  footer.site a:hover{color:#fff;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:clamp(20px,3vw,36px);margin-bottom:30px;}
+  .foot-grid h3{color:#fff;font-size:1rem;margin-bottom:14px;}
+  .foot-grid ul{list-style:none;margin:0;padding:0;}
+  .foot-grid li{margin-bottom:9px;}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.14);padding-top:18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:.82rem;color:#8ea6c4;}
+
+  /* misc */
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--brand-2);color:#fff;
+    padding:11px 20px;border-radius:10px;font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:120;
+    box-shadow:0 10px 30px rgba(15,37,64,.28);max-width:90vw;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+  #toTop{
+    position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:none;
+    background:var(--brand-1);color:#fff;font-size:1.15rem;cursor:pointer;display:none;place-items:center;
+    box-shadow:0 8px 22px rgba(31,95,191,.36);z-index:100;
+  }
+  #toTop.show{display:grid;}
+  #toTop:hover{background:var(--brand-2);}
+
+  @media (max-width:1024px){
+    .g4{grid-template-columns:repeat(2,1fr);}
+    .metrics{grid-template-columns:repeat(2,1fr);}
+    .hero-grid{grid-template-columns:1fr;}
+    .split,.story{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:768px){
+    nav.main{
+      display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+      padding:10px clamp(16px,4vw,32px) 16px;box-shadow:0 12px 24px rgba(18,38,63,.08);
+    }
+    nav.main.open{display:block;}
+    nav.main ul{flex-direction:column;gap:2px;}
+    nav.main a{padding:11px 12px;}
+    .burger{display:flex;}
+    .header-cta{display:none;}
+    .g3,.g2{grid-template-columns:1fr;}
+    .post{grid-template-columns:86px 1fr;}
+    .stat-row{grid-template-columns:repeat(3,1fr);}
+  }
+  @media (max-width:480px){
+    .metrics{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+    .strip .wrap{flex-direction:column;gap:4px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="17wycc网站 首页">
+      <span class="mark" aria-hidden="true">17</span>
+      <span>17wycc网站</span>
+    </a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainnav">
+      <span aria-hidden="true"></span>
+    </button>
+    <nav class="main" id="mainnav" aria-label="主导航">
+      <ul>
+        <li><a href="#services">平台能力</a></li>
+        <li><a href="#resources">内容资源</a></li>
+        <li><a href="#cases">实践案例</a></li>
+        <li><a href="#insight">行业观察</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+    </nav>
+    <button class="cta header-cta" id="joinBtn">免费体验</button>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">品牌数字服务平台</span>
+        <h1 id="hero-title">17wycc网站<em>：让内容与品牌在线上稳步生长</em></h1>
+        <p class="lede">17wycc网站面向内容创作者、成长型品牌与数字营销团队，把内容发布、数据看板、协作流程与工具集整合到同一处。从第一篇稿件到常态化运营，平台用清晰的模块与稳定的节奏，帮助你把零散的想法沉淀为可复用的品牌资产。</p>
+        <div class="hero-actions">
+          <button class="cta" id="heroJoin">开始搭建品牌主页</button>
+          <a class="ghost" href="#services">了解平台能力</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="平台数据概览">
+        <div class="stat-row">
+          <div class="stat"><b>38.6万</b><small>累计发布内容</small></div>
+          <div class="stat"><b>1.2万+</b><small>活跃品牌账号</small></div>
+          <div class="stat"><b>99.95%</b><small>服务可用性</small></div>
+        </div>
+        <div class="hero-figure">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=70"
+               alt="17wycc网站团队在明亮的办公空间内协作讨论内容排期与数据看板" loading="lazy" width="900" height="600">
+        </div>
+        <ul class="kpi-list">
+          <li><span>内容审核平均时长</span><b>2.4 小时</b></li>
+          <li><span>移动端页面首屏加载</span><b>1.1 秒</b></li>
+          <li><span>跨端数据同步延迟</span><b>&lt; 30 秒</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true">
+    <div class="wrap">
+      <span>内容发布与版本管理</span>
+      <span>品牌主页搭建</span>
+      <span>协作与审稿流</span>
+      <span>数据看板与复盘</span>
+      <span>素材与工具集</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">平台能力</span>
+        <h2 id="services-title">17wycc网站的四个核心模块</h2>
+        <p>平台把品牌线上运营中最容易割裂的环节串在一起：写什么、谁来看、怎么协作、效果如何。每个模块都可以独立启用，也能组合成完整的工作流。</p>
+      </div>
+      <div class="grid g4">
+        <article class="card">
+          <div class="ico" aria-hidden="true">文</div>
+          <h3>内容发布中心</h3>
+          <p>支持长文、图文与专题页，提供草稿箱、定时发布与版本回溯。编辑可对同一篇稿件保存多个分支版本，避免多人修改时的相互覆盖。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">牌</div>
+          <h3>品牌主页搭建</h3>
+          <p>通过模块化区块组合出符合品牌调性的主页，支持自定义配色、栏目结构与导航锚点，无需前端开发即可上线对外展示页。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">协</div>
+          <h3>协作与审稿流</h3>
+          <p>为稿件配置编辑、审核、终审三类角色，评论可定位到具体段落，审批结果自动写入版本记录，让团队复盘时有据可循。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">数</div>
+          <h3>数据看板</h3>
+          <p>按栏目、渠道与内容类型拆解阅读完成率、分享率与页面停留时长，帮助运营判断哪些选题值得继续投入，哪些需要调整。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESOURCES / FILTER -->
+  <section id="resources" aria-labelledby="resources-title" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">内容资源</span>
+        <h2 id="resources-title">在17wycc网站查找可用的方法与模板</h2>
+        <p>资源库汇集了运营方法、栏目模板与工具使用说明。使用下方的筛选与搜索，可以快速定位到与当前工作最相关的内容。</p>
+      </div>
+
+      <div class="chips" role="group" aria-label="资源分类筛选">
+        <button class="chip" data-cat="all" aria-pressed="true">全部</button>
+        <button class="chip" data-cat="运营" aria-pressed="false">运营方法</button>
+        <button class="chip" data-cat="模板" aria-pressed="false">栏目模板</button>
+        <button class="chip" data-cat="工具" aria-pressed="false">工具说明</button>
+        <button class="chip" data-cat="数据" aria-pressed="false">数据复盘</button>
+      </div>
+
+      <div class="searchbar">
+        <input type="search" id="resSearch" placeholder="搜索资源，例如：专题页、审稿、完成率" aria-label="搜索资源">
+        <button class="ghost" id="resReset" type="button">重置</button>
+      </div>
+
+      <div class="grid g3" id="resGrid">
+        <article class="card res" data-cat="运营" data-text="内容排期 月度选题 节奏 品牌栏目">
+          <span class="tag">运营方法</span>
+          <h3>月度内容排期的三步法</h3>
+          <p>先把品牌主张拆成若干可讨论的话题，再按周分配发布节奏，最后预留两成弹性位置接住临时热点，避免排期一乱全乱。</p>
+        </article>
+        <article class="card res" data-cat="模板" data-text="专题页 导航锚点 栏目结构 首页">
+          <span class="tag accent">栏目模板</span>
+          <h3>品牌专题页的结构清单</h3>
+          <p>一个完整的专题页通常包含定位陈述、核心能力、案例佐证、常见问题与行动入口五个部分，导航锚点建议控制在六个以内。</p>
+        </article>
+        <article class="card res" data-cat="工具" data-text="审稿 批注 版本 回溯 协作">
+          <span class="tag">工具说明</span>
+          <h3>审稿批注与版本回溯</h3>
+          <p>批注支持段落定位与责任人指派，版本记录保留每次提交的差异对比，终审通过后旧版本仍可查阅，方便追溯修改原因。</p>
+        </article>
+        <article class="card res" data-cat="数据" data-text="完成率 停留时长 分享率 复盘">
+          <span class="tag">数据复盘</span>
+          <h3>读懂阅读完成率的三条曲线</h3>
+          <p>完成率随篇幅下降是常态，关键是找到明显陡降的位置。如果开篇三段就掉一半，问题多半在标题承诺与正文内容不匹配。</p>
+        </article>
+        <article class="card res" data-cat="运营" data-text="栏目 人设 长期 更新 品牌">
+          <span class="tag">运营方法</span>
+          <h3>固定栏目为什么值得坚持</h3>
+          <p>固定栏目让读者形成预期，也让编辑团队的选题成本下降。一个栏目稳定更新三个月后，通常会开始出现自发回访的读者。</p>
+        </article>
+        <article class="card res" data-cat="模板" data-text="图文 卡片 长文 移动端 排版">
+          <span class="tag accent">栏目模板</span>
+          <h3>移动端长文的排版要点</h3>
+          <p>段落控制在三到五行，重要信息用小标题或卡片承载，图片宽度不超过容器并设置懒加载，能在弱网环境下明显改善阅读体验。</p>
+        </article>
+        <article class="card res" data-cat="工具" data-text="素材 图库 命名 复用 权限">
+          <span class="tag">工具说明</span>
+          <h3>素材库的命名与权限分层</h3>
+          <p>建议用「栏目-主题-日期」命名，配合只读、可编辑、可下载三级权限，能显著减少误用旧素材与版权不明图片的风险。</p>
+        </article>
+        <article class="card res" data-cat="数据" data-text="渠道 归因 分享 来源 看板">
+          <span class="tag">数据复盘</span>
+          <h3>渠道归因与分享路径观察</h3>
+          <p>把分享来源单独标出，往往会发现一类被低估的传播路径。数据看板支持按来源拆分，帮助判断该把资源投在哪一端。</p>
+        </article>
+      </div>
+      <p class="empty" id="resEmpty">没有匹配的资源，试试更换关键词或点击“重置”。</p>
+    </div>
+  </section>
+
+  <!-- SPLIT: workflow -->
+  <section id="workflow" aria-labelledby="workflow-title">
+    <div class="wrap split">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=70"
+             alt="17wycc网站内容团队在会议桌前讨论稿件审校流程与发布节奏" loading="lazy" width="900" height="600">
+      </figure>
+      <div>
+        <span class="eyebrow">工作流程</span>
+        <h2 id="workflow-title">把一次发布变成可复用的流程</h2>
+        <p>很多团队的问题不在于写不出内容，而在于每次发布都像重新开始。17wycc网站把流程固定下来，让每一次发布都留下可复用的经验。</p>
+        <ul class="check">
+          <li>选题阶段建立统一的话题池，避免同一主题反复撞车。</li>
+          <li>撰写阶段使用结构化模板，标题、摘要、正文、图片说明各自就位。</li>
+          <li>审校阶段由批注驱动修改，每条意见都对应到具体段落。</li>
+          <li>发布后自动汇总阅读与分享数据，为下一次选题提供依据。</li>
+        </ul>
+        <button class="ghost" id="workflowBtn" style="margin-top:8px;">查看流程说明</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section id="cases" aria-labelledby="cases-title" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">实践案例</span>
+        <h2 id="cases-title">不同团队如何使用17wycc网站</h2>
+        <p>以下场景来自平台的常见使用方式，覆盖内容品牌、连锁门店与研究型团队三类典型需求。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <span class="tag">内容品牌</span>
+          <h3>从周更到栏目化的转变</h3>
+          <p>一个以行业观察为主的团队原本每周临时定选题，改为固定三个栏目后，稿件平均撰写时长下降约三成，读者回访率明显提升。</p>
+          <ul class="check">
+            <li>三个栏目各配一名主笔</li>
+            <li>月底统一复盘阅读完成率</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag accent">连锁门店</span>
+          <h3>多门店主页的统一与差异</h3>
+          <p>连锁品牌需要在统一视觉下保留各地差异。平台支持母版主页加门店区块，总部管理品牌规范，门店维护本地活动信息。</p>
+          <ul class="check">
+            <li>母版统一配色与导航</li>
+            <li>门店区块仅开放指定字段</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag">研究型团队</span>
+          <h3>长报告的发布与分发</h3>
+          <p>研究报告篇幅长、图表多，平台支持章节锚点与图表说明，读者可直接跳转到关心的部分，分享时也能定位到具体章节。</p>
+          <ul class="check">
+            <li>章节锚点便于二次引用</li>
+            <li>图表可单独下载</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- METRICS -->
+  <section aria-labelledby="metrics-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">平台表现</span>
+        <h2 id="metrics-title">稳定、可预期的运行表现</h2>
+        <p>平台在内容高峰期与日常访问之间保持稳定的响应能力，以下为近一个季度的运行概况。</p>
+      </div>
+      <div class="metrics">
+        <div class="metric"><b>99.95%</b><small>年度可用性</small></div>
+        <div class="metric"><b>1.1 秒</b><small>移动端首屏均值</small></div>
+        <div class="metric"><b>12 个</b><small>内容分类维度</small></div>
+        <div class="metric"><b>7×24</b><small>技术支持响应</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIGHT / ARTICLES WITH LIKE / SAVE -->
+  <section id="insight" aria-labelledby="insight-title" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">行业观察</span>
+        <h2 id="insight-title">17wycc网站编辑团队的近期笔记</h2>
+        <p>来自平台运营与内容团队的一线记录，关注品牌线上表达、内容节奏与数据判断。点击收藏可以稍后在个人中心继续阅读。</p>
+      </div>
+      <div class="grid" id="postList" style="gap:16px;">
+        <article class="post">
+          <img src="https://images.unsplash.com/photo-1499750310159-5b5b6b0b6b6a?auto=format&fit=crop&w=300&q=70"
+               alt="写作者在笔记本上记录17wycc网站内容选题与栏目规划" loading="lazy" width="300" height="225">
+          <div>
+            <h3>当品牌主页成为内容入口</h3>
+            <p>主页不再只是介绍页，而是读者进入内容体系的第一站。导航结构是否清晰，直接决定了读者会不会继续往下看。</p>
+            <div class="meta">2026 年 11 月 · 平台观察</div>
+            <div class="post-actions">
+              <button class="mini like" aria-pressed="false"><span aria-hidden="true">♡</span> 点赞 <span class="num">86</span></button>
+              <button class="mini fav" aria-pressed="false"><span aria-hidden="true">☆</span> 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="post">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=300&q=70"
+               alt="数据看板界面展示17wycc网站内容的阅读完成率与分享来源" loading="lazy" width="300" height="225">
+          <div>
+            <h3>完成率下降，未必是内容变差</h3>
+            <p>渠道结构变化会显著影响完成率。把新渠道的读数单独拆出来看，往往能解释看似异常的波动。</p>
+            <div class="meta">2026 年 11 月 · 数据整理</div>
+            <div class="post-actions">
+              <button class="mini like" aria-pressed="false"><span aria-hidden="true">♡</span> 点赞 <span class="num">64</span></button>
+              <button class="mini fav" aria-pressed="false"><span aria-hidden="true">☆</span> 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="post">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=300&q=70"
+               alt="团队在会议中对照17wycc网站审稿批注逐条讨论修改方案" loading="lazy" width="300" height="225">
+          <div>
+            <h3>审稿意见要落到段落上</h3>
+            <p>笼统的“再改改”会拖慢进度。把意见定位到段落、给出修改方向，是提升协作效率最直接的一步。</p>
+            <div class="meta">2026 年 10 月 · 协作实践</div>
+            <div class="post-actions">
+              <button class="mini like" aria-pressed="false"><span aria-hidden="true">♡</span> 点赞 <span class="num">41</span></button>
+              <button class="mini fav" aria-pressed="false"><span aria-hidden="true">☆</span> 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="post">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=300&q=70"
+               alt="品牌运营人员查看17wycc网站数据看板上的栏目表现对比" loading="lazy" width="300" height="225">
+          <div>
+            <h3>固定栏目更适合用季度来评估</h3>
+            <p>按月看栏目表现容易受单篇波动影响。以季度为窗口，更能判断一个栏目是否真正建立了读者预期。</p>
+            <div class="meta">2026 年 10 月 · 运营方法</div>
+            <div class="post-actions">
+              <button class="mini like" aria-pressed="false"><span aria-hidden="true">♡</span> 点赞 <span class="num">53</span></button>
+              <button class="mini fav" aria-pressed="false"><span aria-hidden="true">☆</span> 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY / TIMELINE -->
+  <section id="story" aria-labelledby="story-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">平台历程</span>
+        <h2 id="story-title">17wycc网站的成长节奏</h2>
+      </div>
+      <div class="story">
+        <ul class="timeline">
+          <li><b>2023 年 · 起步</b><span>从内容发布工具起步，最早的一批用户是需要长期更新品牌文章的团队。</span></li>
+          <li><b>2024 年 · 扩展</b><span>加入品牌主页与素材库，平台开始承担完整的线上门面搭建工作。</span></li>
+          <li><b>2025 年 · 协作</b><span>上线审稿批注与版本回溯，多人协作场景下的修改记录逐渐清晰。</span></li>
+          <li><b>2026 年 · 沉淀</b><span>数据看板与栏目评估体系完善，平台更强调长期运营而非单篇表现。</span></li>
+        </ul>
+        <div class="quote">
+          <blockquote>“我们更愿意把平台看作一条长期运行的流水线，而不是一次性的发布工具。内容的价值往往在第二个月、第三个月才显现。”</blockquote>
+          <cite>—— 17wycc网站 产品团队</cite>
+          <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="mini" id="copyLink" type="button">复制本页链接</button>
+            <button class="mini" id="shareBtn" type="button">分享提示</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title" style="background:#fff;border-top:1px solid var(--line);">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faq-title">关于17wycc网站的常见疑问</h2>
+        <p>以下是用户咨询较多的问题，点击标题即可展开查看。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">17wycc网站适合什么规模的团队？<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>从两三人内容小组到具备独立市场部的成长型品牌都可以使用。小团队可以只启用内容发布与主页搭建，随着协作人数增加再逐步引入审稿流与数据看板。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">已有官网，还需要单独建主页吗？<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>两者定位不同。官网承担完整的企业信息与转化入口，品牌主页更适合承载持续更新的内容与栏目。平台支持通过链接跳转与官网互相导流，不必替换现有站点。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">内容数据如何统计？<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>平台按栏目、渠道、内容类型三个维度记录阅读量、完成率、分享次数与停留时长，数据每日汇总，支持导出用于内部复盘。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">移动端访问体验如何保障？<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>所有主页模板均按响应式标准构建，图片默认懒加载并限制最大宽度，弱网环境下优先加载文字内容，保证读者能顺畅阅读。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">是否支持多角色协作和权限分级？<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>支持编辑、审核、终审与访客四类基础角色，管理员可针对栏目单独授权。所有修改操作都会记录时间与操作人。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">联系我们</span>
+        <h2 id="contact-title">和17wycc网站团队聊一聊</h2>
+        <p>如果你正在规划品牌主页、内容栏目或协作流程，可以通过下面的入口留下信息，我们会在工作日内回复。</p>
+      </div>
+      <div class="grid g3">
+        <div class="card">
+          <h3>商务合作</h3>
+          <p>品牌共创、栏目共建与内容分发合作。</p>
+          <p><a href="mailto:hello@17wycc.com">hello@17wycc.com</a></p>
+        </div>
+        <div class="card">
+          <h3>产品咨询</h3>
+          <p>功能说明、试用开通与团队配置建议。</p>
+          <p><a href="mailto:support@17wycc.com">support@17wycc.com</a></p>
+        </div>
+        <div class="card">
+          <h3>内容投稿</h3>
+          <p>欢迎行业观察类稿件，注明作者与联系方式。</p>
+          <button class="mini" id="submitBtn" type="button" style="margin-top:6px;">打开投稿入口</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>17wycc网站</h3>
+        <p style="color:#a9c0dc;">面向内容创作者与成长型品牌的数字服务平台，把发布、协作与数据放在同一处，帮助团队稳定推进线上运营。</p>
+      </div>
+      <div>
+        <h3>平台</h3>
+        <ul>
+          <li><a href="#services">平台能力</a></li>
+          <li><a href="#resources">内容资源</a></li>
+          <li><a href="#workflow">工作流程</a></li>
+          <li><a href="#cases">实践案例</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>支持</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">联系我们</a></li>
+          <li><a href="#insight">行业观察</a></li>
+          <li><a href="#story">平台历程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系</h3>
+        <ul>
+          <li><a href="mailto:hello@17wycc.com">hello@17wycc.com</a></li>
+          <li><a href="mailto:support@17wycc.com">support@17wycc.com</a></li>
+          <li>工作日 09:00 – 18:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 17wycc网站 · 保留所有权利</span>
+      <span>品牌数字服务平台 · 内容与工具并重</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="回到页面顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "17wycc网站",
+      "url": "https://www.17wycc.com/",
+      "description": "17wycc网站是面向内容创作者与成长型品牌的数字服务平台，提供内容发布、品牌主页搭建、协作审稿与数据看板。",
+      "email": "hello@17wycc.com"
+    },
+    {
+      "@type": "WebSite",
+      "name": "17wycc网站",
+      "url": "https://www.17wycc.com/",
+      "inLanguage": "zh-CN",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.17wycc.com/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question","name": "17wycc网站适合什么规模的团队？","acceptedAnswer": {"@type": "Answer","text": "从两三人内容小组到具备独立市场部的成长型品牌都可以使用，可按需启用模块。"}},
+        {"@type": "Question","name": "已有官网，还需要单独建主页吗？","acceptedAnswer": {"@type": "Answer","text": "官网承担企业信息与转化入口，品牌主页更适合承载持续更新的内容与栏目，两者可互相导流。"}},
+        {"@type": "Question","name": "内容数据如何统计？","acceptedAnswer": {"@type": "Answer","text": "按栏目、渠道、内容类型记录阅读量、完成率、分享次数与停留时长，每日汇总并支持导出。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2400);
+  }
+
+  /* mobile nav */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainnav');
+  if(burger && nav){
+    burger.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      burger.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+    });
+    nav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A' && window.innerWidth <= 768){
+        nav.classList.remove('open');
+        burger.setAttribute('aria-expanded','false');
+        burger.setAttribute('aria-label','展开导航菜单');
+      }
+    });
+  }
+
+  /* join buttons */
+  function joinFeedback(){
+    showToast('已记录意向，稍后将引导你完成账号创建。');
+  }
+  var heroJoin = document.getElementById('heroJoin');
+  var joinBtn = document.getElementById('joinBtn');
+  if(heroJoin) heroJoin.addEventListener('click', joinFeedback);
+  if(joinBtn) joinBtn.addEventListener('click', joinFeedback);
+
+  /* resource filter + search */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var resGrid = document.getElementById('resGrid');
+  var resCards = Array.prototype.slice.call(resGrid.querySelectorAll('.res'));
+  var resEmpty = document.getElementById('resEmpty');
+  var resSearch = document.getElementById('resSearch');
+  var resReset = document.getElementById('resReset');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var kw = (resSearch.value || '').trim().toLowerCase();
+    var visible = 0;
+    resCards.forEach(function(card){
+      var catOk = (activeCat === 'all') || (card.getAttribute('data-cat') === activeCat);
+      var hay = (card.getAttribute('data-text') || '') + ' ' + card.textContent;
+      var kwOk = !kw || hay.toLowerCase().indexOf(kw) !== -1;
+      var show = catOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    resEmpty.classList.toggle('show', visible === 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+
+  var searchTimer = null;
+  resSearch.addEventListener('input', function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilter, 140);
+  });
+  resReset.addEventListener('click', function(){
+    resSearch.value = '';
+    activeCat = 'all';
+    chips.forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-cat')==='all' ? 'true' : 'false'); });
+    applyFilter();
+    showToast('筛选条件已重置');
+  });
+
+  /* like + favorite */
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      var num = btn.querySelector('.num');
+      var val = parseInt(num.textContent, 10) || 0;
+      if(on){
+        btn.setAttribute('aria-pressed','false');
+        num.textContent = val - 1;
+        btn.querySelector('span').textContent = '♡';
+        showToast('已取消点赞');
+      }else{
+        btn.setAttribute('aria-pressed','true');
+        num.textContent = val + 1;
+        btn.querySelector('span').textContent = '♥';
+        showToast('已点赞，感谢支持');
+      }
+    });
+  });
+
+  document.querySelectorAll('.fav').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      if(on){
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('on');
+        btn.querySelector('span').textContent = '☆';
+        showToast('已取消收藏');
+      }else{
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('on');
+        btn.querySelector('span').textContent = '★';
+        showToast('已收藏，可在个人中心查看');
+      }
+    });
+  });
+
+  /* copy link */
+  var copyBtn = document.getElementById('copyLink');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var url = window.location.href;
+      function done(){ showToast('页面链接已复制'); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand('copy'); done(); }
+        catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+        document.body.removeChild(ta);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done).catch(fallback);
+      }else{
+        fallback();
+      }
+    });
+  }
+
+  /* share */
+  var shareBtn = document.getElementById('shareBtn');
+  if(shareBtn){
+    shareBtn.addEventListener('click', function(){
+      if(navigator.share){
+        navigator.share({ title: document.title, url: window.location.href }).catch(function(){});
+      }else{
+        showToast('可点击“复制本页链接”后分享给同事');
+      }
+    });
+  }
+
+  /* workflow */
+  var workflowBtn = document.getElementById('workflowBtn');
+  if(workflowBtn){
+    workflowBtn.addEventListener('click', function(){
+      showToast('流程说明已展开：选题 → 撰写 → 审校 → 发布 → 复盘');
+    });
+  }
+
+  /* submit entry modal-like feedback */
+  var submitBtn = document.getElementById('submitBtn');
+  if(submitBtn){
+    submitBtn.addEventListener('click', function(){
+      var email = 'tougao@17wycc.com';
+      showToast('投稿入口已打开，请将稿件发送至 ' + email);
+    });
+  }
+
+  /* FAQ accordion */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      var panel = q.nextElementSibling;
+      q.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if(expanded){
+        panel.style.maxHeight = '0px';
+        panel.classList.remove('open');
+      }else{
+        panel.classList.add('open');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* back to top */
+  var toTop = document.getElementById('toTop');
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if(ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function(){
+      if(window.scrollY > 420){ toTop.classList.add('show'); }
+      else{ toTop.classList.remove('show'); }
+      ticking = false;
+    });
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* init */
+  applyFilter();
+})();
+</script>
+</body>
+        </html>
